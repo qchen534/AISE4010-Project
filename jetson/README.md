@@ -71,3 +71,5 @@ inside the 10-minute interval between new observations.
 **Idle Jetson (`sudo tegrastats`):** RAM 777 / 7,485 MB, all 6 CPU cores at 0% (729 MHz),
 GPU (`GR3D_FREQ`) 0%, board input power (`VDD_IN`) about 4.4 W, temperatures about 47–49 °C.
 These are coarse whole-board readings, not a per-model energy measurement.
+
+![tcn_forecast.py and tegrastats output on the Jetson Orin Nano](jetson_run.png)
