@@ -1,0 +1,12 @@
+{
+    "trial": 6,
+    "d_model": 32,
+    "num_heads": 2,
+    "ff_dim": 64,
+    "dropout": 0.0,
+    "learning_rate": 0.0005,
+    "lookback": 36,
+    "horizon": 1,
+    "validation_mae": 1.5659122373324734,
+    "validation_rmse": 3.5054903178937566
+}
