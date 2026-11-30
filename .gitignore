@@ -1,1 +1,4 @@
 .venv
+# Local isolated demo runs and checkpoint snapshots
+demo_runs/
+__pycache__/

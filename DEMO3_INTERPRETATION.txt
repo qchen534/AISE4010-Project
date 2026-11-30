@@ -1,0 +1,11 @@
+Demo 3 — notebook interpretation (full training run)
+
+Task and protocol: Forecast Plant 1's next 10-minute generation value from the previous 36 observations. The chronological split, training-fitted scaler, windows, and persistence baseline are shown in the notebook. Dataset values have no documented physical units in the supplied file; timestamps are reconstructed, so timestamp completeness cannot be independently verified.
+
+Validation and selection: The tuned TCN and initial TCN tie for the lowest validation MAE (1.4476); persistence scores 1.6107 and the tuned Transformer 1.5423. The tuned TCN is accepted by the validation pre-check, and its configuration is saved in checkpoints/stage2_finalist_config.json. The tie means this run does not demonstrate a tuning improvement over the initial TCN.
+
+Final comparison: The tuned TCN's test MAE is 0.9168 and RMSE is 2.2452, versus persistence MAE 0.9979 and RMSE 2.4977. Its MAE improvement is 8.13%. The tuned Transformer has test MAE 1.0479. The test set had already been evaluated before this retraining run; these are repeat evaluations on an already-seen holdout, not an untouched first test. Do not select or tune models based on these test results.
+
+Failure and reliability: Rapid-change cases have TCN MAE 7.1922 versus persistence 8.6512. The validation-derived empirical error band covers 94.6% overall but only 26.3% in rapid-change cases; it is not a guarantee of conditional coverage. Synthetic noise at 5% of the training standard deviation increases test MAE by 58.6% in this experiment. These are diagnostic findings, not claims of real sensor-noise levels.
+
+Limitations and next steps: Results cover one plant and one historical year, and the time-ordered test period may differ from validation. Consider more plants and a genuinely new holdout period, features available at forecast time, and better treatment of rapid changes. The Jetson measurements in jetson/ describe an earlier checkpoint and must be revalidated against this run before claiming deployment of the current finalist.

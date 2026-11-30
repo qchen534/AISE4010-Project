@@ -7,6 +7,6 @@
     "learning_rate": 0.0005,
     "lookback": 36,
     "horizon": 1,
-    "validation_mae": 1.5659122373324734,
-    "validation_rmse": 3.5054903178937566
+    "validation_mae": 1.542303156798289,
+    "validation_rmse": 3.508915074255945
 }

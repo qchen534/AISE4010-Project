@@ -5,7 +5,7 @@
     "horizon": 1,
     "filters": 16,
     "dropout": 0.1,
-    "learning_rate": 0.0005,
+    "learning_rate": 0.001,
     "kernel_size": 3,
     "dilations": [
         1,
@@ -17,6 +17,6 @@
     "max_epochs": 60,
     "early_stopping_patience": 5,
     "selection_metric": "Validation MAE",
-    "validation_mae": 1.4600106038459362,
-    "validation_rmse": 3.3480654936126837
+    "validation_mae": 1.4476300908913178,
+    "validation_rmse": 3.377157912334306
 }
