@@ -1,4 +1,4 @@
-# Versions used to produce the committed notebook outputs (Python 3.13, Windows 11, CPU)
+# Versions used to run the committed notebook (Python 3.13, Windows 11, CPU)
 tensorflow==2.21.0
 keras==3.15.1
 numpy==2.3.4

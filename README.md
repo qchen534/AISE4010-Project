@@ -7,19 +7,20 @@ SimpleRNN, LSTM, TCN and Transformer, with grid-search tuning, a single final te
 reliability analysis, and deployment of the finalist on an NVIDIA Jetson Orin Nano.
 
 **Finalist:** tuned TCN (16 filters, kernel 3, dilations 1-2-4-8, dropout 0.1, learning rate 0.0005).
-Test MAE 0.9001 vs 0.9979 for persistence (9.8% lower), selected on validation data before the test
-set was used.
+It was selected on validation data before testing. Test MAE is 0.9001 vs 0.9979 for persistence (9.8%
+lower). An independent full retrain chose the same configuration but gave a 4.1% gain, so we claim a
+modest improvement (about 4–10% in two runs), not a precise one.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `AISE4010_Project_Group#3.ipynb` | The whole project: Stage 1 (data, baselines, MLP, CNN), Stage 2 (RNN, LSTM, TCN, HPO), Stage 3 (Transformer, final test, analysis, Jetson) |
+| `AISE4010_Project_Group03.ipynb` | The whole project: Stage 1 (data, baselines, MLP, CNN), Stage 2 (RNN, LSTM, TCN, HPO), Stage 3 (Transformer, final test, analysis, Jetson) |
 | `solar_AL.txt.gz` | Dataset ([source](https://github.com/laiguokun/multivariate-time-series-data/tree/master/solar-energy)) |
 | `checkpoints/` | Every trained model (`.keras`), the selected configurations (`stage2_finalist_config.json`, `stage3_best_transformer_config.json`) and the fitted scaler (`stage2_preprocessing.joblib`) |
 | `logs/` | Per-epoch training histories, grid-search tables, training times, comparison/test results and analysis outputs |
 | `jetson/` | NumPy deployment of the finalist for the Jetson, with results and a screenshot ([jetson/README.md](jetson/README.md)) |
-| `requirements.txt` | Package versions used to produce the committed outputs |
+| `requirements.txt` | Package versions used to run the committed notebook and the retraining check (the Stage 2 and 3 models were trained in a different environment) |
 
 ## Setup
 
@@ -39,9 +40,12 @@ pip install -r requirements.txt
 2. **Restart & Run All.** The configuration cell at the top sets `RETRAIN = False` by default: models
    load from `checkpoints/`, training curves and HPO tables load from `logs/`, and every evaluation,
    table and figure is computed live in a few minutes.
-3. To retrain everything from scratch, set `RETRAIN = True` (about 40 minutes on a laptop CPU). This
-   overwrites `checkpoints/` and `logs/`; results can differ slightly between machines and TensorFlow
-   versions even with fixed seeds and deterministic ops.
+3. To retrain everything from scratch, set `RETRAIN = True` (about 50 minutes on a laptop CPU). This
+   overwrites `checkpoints/` and `logs/`. Expect different Stage 2 and Stage 3 numbers: the committed
+   models were trained on another computer and TensorFlow build, and fixed seeds do not make results
+   identical across environments (see the retraining check below). The numbers in the notebook's text
+   describe the committed models. Run `python jetson/export_tcn.py` afterwards to refresh the Jetson
+   export.
 
 Cells run strictly top to bottom. The notebook prints the package versions and the Git commit it was
 run from near the top, so the outputs can be matched to a commit.
@@ -54,9 +58,10 @@ run from near the top, so the outputs can be matched to a commit.
   the previous split as context.
 - MSE loss, Adam, batch size 32, up to 60 epochs, early stopping with patience 5 (best weights restored).
 - MAE and RMSE in original dataset units. Model and hyperparameter selection use validation MAE only;
-  the test set is evaluated once, after the finalist is locked.
+  the finalist is locked before the test evaluation. Later test-set analyses are diagnostics only and
+  changed no model or setting.
 
-## Results (test set, 10,512 windows)
+## Results for the committed models (test set, 10,512 windows)
 
 | Model | Val MAE | Test MAE | Test RMSE | Test MAE vs persistence |
 |---|---|---|---|---|
@@ -72,8 +77,24 @@ run from near the top, so the outputs can be matched to a commit.
 | MLP | 2.0532 | 1.5906 | 2.6189 | +59.4% |
 
 A day-level bootstrap gives a 95% CI of −0.125 to −0.067 for the finalist's MAE difference from
-persistence. The gain is concentrated in rapid ramps (18% lower MAE than persistence); the main failure
-regime is sudden cloud drops. See Stage 3 of the notebook for the full analysis and limitations.
+persistence. It covers the choice of test days for these fixed weights, not variation between training
+runs. The gain is largest during rapid changes (18% lower MAE than persistence), and sudden drops in
+output are the main failure regime. See Stage 3 of the notebook for the full analysis and limitations.
+
+### Retraining check
+
+One full `RETRAIN = True` run (same code, data and seed, in the `requirements.txt` environment) is
+recorded in `logs/retrain_check/`. It was not used to choose any model.
+
+| Model | Test MAE (committed) | Test MAE (retrained) |
+|---|---|---|
+| Tuned TCN | 0.9001 (−9.8% vs persistence) | 0.9572 (−4.1%) |
+| TCN | 0.9810 (−1.7%) | 1.0412 (+4.3%) |
+| Tuned Transformer | 1.0649 (+6.7%) | 1.0556 (+5.8%) |
+| LSTM | 1.1461 (+14.9%) | 1.2383 (+24.1%) |
+
+The same configurations were selected and the tuned TCN ranked first both times, but the size of its
+gain is not stable.
 
 ## Jetson deployment
 
