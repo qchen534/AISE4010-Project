@@ -1,7 +1,7 @@
 # AISE 4010 Final Project (Group 3): 10-minute Solar Generation Forecasting
 
 Forecast the next 10-minute output of one PV plant (Plant 1 of the 137 Alabama plants in
-`solar_AL.txt.gz`, year 2006) from its previous 36 readings (6 hours). Every model is trained and
+`data/solar_AL.txt.gz`, year 2006) from its previous 36 readings (6 hours). Every model is trained and
 evaluated under the same protocol in one notebook, from a persistence baseline through an MLP, CNN,
 SimpleRNN, LSTM, TCN and Transformer, with grid-search tuning, a single final test, failure and
 reliability analysis, and deployment of the finalist on an NVIDIA Jetson Orin Nano.
@@ -16,7 +16,7 @@ modest improvement (about 4–10% in two runs), not a precise one.
 | Path | Contents |
 |---|---|
 | `AISE4010_Project_Group03.ipynb` | The whole project: Stage 1 (data, baselines, MLP, CNN), Stage 2 (RNN, LSTM, TCN, HPO), Stage 3 (Transformer, final test, analysis, Jetson) |
-| `solar_AL.txt.gz` | Dataset ([source](https://github.com/laiguokun/multivariate-time-series-data/tree/master/solar-energy)) |
+| `data/solar_AL.txt.gz` | Dataset ([source](https://github.com/laiguokun/multivariate-time-series-data/tree/master/solar-energy)) |
 | `checkpoints/` | Every trained model (`.keras`), the selected configurations (`stage2_finalist_config.json`, `stage3_best_transformer_config.json`) and the fitted scaler (`stage2_preprocessing.joblib`) |
 | `logs/` | Per-epoch training histories, grid-search tables, training times, comparison/test results and analysis outputs |
 | `jetson/` | NumPy deployment of the finalist for the Jetson, with results and a screenshot ([jetson/README.md](jetson/README.md)) |
